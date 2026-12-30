@@ -1,0 +1,14 @@
+{
+  "business_name": "Shoprite Ghana",
+  "region": "Greater Accra",
+  "country": "Ghana",
+  "locations": [
+    { "id": "SHOPRITE_ACC_001", "name": "Shoprite Accra Mall", "address": "Tetteh Quarshie Avenue, Accra Mall, Accra, Ghana", "area": "Tetteh Quarshie", "nearest_locations": ["Tetteh Quarshie Interchange", "Shiashie", "Airport Residential Area", "Tema Motorway"], "latitude": 5.621654, "longitude": -0.173729 },
+    { "id": "SHOPRITE_ACC_002", "name": "Shoprite Achimota Mall", "address": "Corner Nsawam and St. Johns Dome Road, Achimota, Accra, Ghana", "area": "Achimota", "nearest_locations": ["Dome", "St. Johns", "Mile 7", "Achimota Forest"], "latitude": 5.638705, "longitude": -0.241323 },
+    { "id": "SHOPRITE_ACC_003", "name": "Shoprite Osu GLAHCO", "address": "Oxford Street Mall, Osu, Accra, Ghana", "area": "Osu", "nearest_locations": ["Danquah Circle", "Oxford Street", "Osu Night Market", "Osu 5 Junction"], "latitude": 5.5604777, "longitude": -0.1821267 },
+    { "id": "SHOPRITE_ACC_004", "name": "Shoprite West Hills Mall", "address": "West Hills Mall, Accra-Cape Coast Road, Weija, Accra, Ghana", "area": "Weija", "nearest_locations": ["Weija Junction", "New Weija", "Kasoa Road", "Weija-Gbawe"], "latitude": 5.5452204, "longitude": -0.34371883 },
+    { "id": "SHOPRITE_ACC_005", "name": "Shoprite Junction Mall", "address": "The Junction Mall, Nungua Police Barrier, Nungua, Greater Accra, Ghana", "area": "Nungua", "nearest_locations": ["Nungua Police Barrier", "Nungua Market", "Sakumono", "Tema Beach Road"], "latitude": 5.613512, "longitude": -0.072095 }
+  ],
+  "coordinate_note": "Coordinates are approximate branch-level map references. Verify exact entrance coordinates before configuring GPS geofences.",
+  "brand_status_note": "These are former Shoprite locations. Carrefour began operating at the former Accra Mall Shoprite site on 12 November 2026."
+}

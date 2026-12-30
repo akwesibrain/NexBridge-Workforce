@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="color-scheme" content="dark" />
+<title>HR Assistant — B · Dispatch desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --ground: #0e1714; --panel: #13201c; --raise: #1a2a25; --ink: #e8f1ee; --ink-2: #9fb4ad; --rule: #2a3d37; --accent: #2dd4bf; --accent-ink: #052e2a; --warn: #fbbf24; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 15px/1.5 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink); background: var(--ground); min-height: 100vh; }
+  .stage { min-height: 100vh; display: grid; place-items: end center; padding: 40px 24px 28px; background: radial-gradient(120% 70% at 50% 100%, #15302a 0%, var(--ground) 60%); }
+  .console { width: min(760px, 100%); background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -30px #000; }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--rule); }
+  .bar h2 { font-size: 15px; font-weight: 600; }
+  .bar .ch { font: 500 12px 'IBM Plex Mono'; color: var(--ink-2); }
+  .bar .live { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font: 500 12px 'IBM Plex Mono'; color: var(--accent); }
+  .bar .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .log { padding: 18px 20px; display: grid; gap: 14px; max-height: 62vh; overflow: auto; }
+  .row { display: grid; grid-template-columns: 64px 1fr; gap: 12px; }
+  .t { font: 400 12px/1.9 'IBM Plex Mono'; color: var(--ink-2); }
+  .you { color: var(--accent); font-weight: 600; }
+  .data { margin-top: 6px; font: 400 13.5px/1.7 'IBM Plex Mono'; color: var(--ink); }
+  .data span { color: var(--ink-2); }
+  .order { margin-top: 8px; border: 1px solid var(--accent); border-radius: 10px; background: var(--raise); padding: 14px 16px; }
+  .order h3 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .order .target { margin-top: 6px; font-size: 17px; font-weight: 600; }
+  .delta { margin-top: 10px; display: flex; align-items: baseline; gap: 14px; font: 500 28px 'IBM Plex Mono'; }
+  .delta s { color: var(--ink-2); text-decoration-thickness: 2px; } .delta b { color: var(--accent); font-weight: 500; }
+  .order p { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+  .acts { display: flex; gap: 12px; margin-top: 14px; align-items: center; }
+  .hold { position: relative; overflow: hidden; font: 600 15px 'IBM Plex Sans'; padding: 12px 20px; min-height: 44px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  .hold::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(255,255,255,.45); animation: arm 4s linear infinite; }
+  @keyframes arm { 0%, 30% { width: 0; } 55% { width: 100%; } 100% { width: 100%; } }
+  .ghost { font: 500 15px 'IBM Plex Sans'; padding: 12px 18px; min-height: 44px; border-radius: 8px; border: 1px solid var(--rule); background: transparent; color: var(--ink); }
+  .acts small { color: var(--ink-2); font-size: 12.5px; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+  .typing::after { content: '▍'; color: var(--accent); animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .input { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--rule); }
+  .input span { font: 500 16px 'IBM Plex Mono'; color: var(--accent); align-self: center; }
+  .input input { flex: 1; background: transparent; border: 0; color: var(--ink); font: 16px 'IBM Plex Sans'; padding: 10px 4px; }
+  .input input::placeholder { color: var(--ink-2); }
+  .foot { padding: 8px 18px 12px; font-size: 12px; color: var(--ink-2); }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; gap: 2px; } .stage { padding: 0; place-items: stretch; } .console { border-radius: 0; min-height: 100vh; } .log { max-height: none; } }
+  @media (prefers-reduced-motion: reduce) { .hold::after, .bar .live i, .typing::after { animation: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="console" aria-labelledby="t">
+    <header class="bar"><h2 id="t">HR Assistant</h2><span class="ch">Retail</span><span class="live"><i></i>changes need your hold to confirm</span></header>
+    <div class="log" aria-live="polite">
+      <div class="row"><span class="t">10:39</span><p>Hi Akua. I answer from this system’s records. I change something only when you tell me to, and only after you confirm.</p></div>
+      <div class="row"><span class="t you">you</span><p class="you">Who is late today?</p></div>
+      <div class="row"><span class="t">10:39</span><div><p>3 people are late today at Retail:</p>
+        <div class="data">09:17 Yaw Boateng <span>· Warehouse</span><br/>09:42 Kofi Adjei <span>· Supervisor</span><br/>09:05 Esi Quaye <span>· Sales Rep</span></div></div></div>
+      <div class="row"><span class="t you">you</span><p class="you">Set the geofence of Melcom Spintex to 200 m</p></div>
+      <div class="row"><span class="t">10:41</span><div>
+        <p class="typing">Here is the change. Nothing happens until you confirm</p>
+        <div class="order" role="group" aria-label="Proposed change"><h3>Change geofence radius</h3><div class="target">Melcom Spintex — Spintex Road, Accra</div>
+          <div class="delta"><s>150 m</s><span aria-hidden="true">→</span><b>200 m</b></div>
+          <p>Check-ins and visits at this shop pass only inside the new ring.</p>
+          <div class="acts"><button class="hold">Hold to change radius</button><button class="ghost">Cancel</button><small>Logged in the audit trail</small></div></div></div></div>
+    </div>
+    <form class="input" onsubmit="return false"><span aria-hidden="true">›</span><label for="q" style="position:absolute;left:-9999px">Ask or instruct</label><input id="q" placeholder="Ask a question, or tell me what to change…" /></form>
+    <p class="foot">Built-in rules over this system’s records. Not an AI model. Nothing you type leaves the app.</p>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,260 @@
+:root {
+  color-scheme: light;
+
+  /* ---- Ground & ink (cool registration-office light) ---- */
+  --ground: #f6f9fd;
+  --surface: #ffffff;
+  --ink: #0e1f3d;
+  --ink-2: #51637f;
+  --rule: #e2eaf4;
+  /* Form-field and control borders: 3:1 against white (WCAG 1.4.11). */
+  --rule-strong: #7d8ea8;
+
+  /* ---- Brand structure (not accents) ---- */
+  --brand: #0b3d91;
+  --brand-dark: #082c6b;
+
+  /* ---- The ONE accent, one job: primary action / "now" ---- */
+  --accent: #1864cc;
+  --accent-hover: #1452a8;
+  --accent-soft: #e8f1fd;
+  --accent-ink: #ffffff;
+  --focus: #1864cc;
+
+  /* ---- Status: hue + word + shape, never hue alone ---- */
+  --ok: #16733f;
+  --ok-soft: #e5f4ec;
+  --warn: #8a5a06;
+  --warn-soft: #fbf0da;
+  --crit: #b33434;
+  --crit-soft: #fae9e9;
+
+  /* ---- Legacy aliases (so existing components keep compiling) ---- */
+  --color-primary: var(--brand);
+  --color-primary-dark: var(--brand-dark);
+  --color-secondary: var(--accent);
+  --color-secondary-hover: var(--accent-hover);
+  --color-secondary-soft: var(--accent-soft);
+  --color-bg: var(--ground);
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink-2);
+  --color-card: var(--surface);
+  --color-border: var(--rule);
+  --color-warning: var(--warn);
+  --color-warning-soft: var(--warn-soft);
+  --color-danger: var(--crit);
+  --color-danger-soft: var(--crit-soft);
+
+  /* ---- Radius family (mixed by role) ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows only on what floats ---- */
+  --shadow-card: 0 1px 2px rgba(11, 61, 145, 0.05), 0 4px 16px rgba(11, 61, 145, 0.07);
+  --shadow-raised: 0 8px 28px rgba(11, 61, 145, 0.14);
+
+  /* ---- Type ---- */
+  --font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --t-display: clamp(2.25rem, 1.4rem + 3vw, 3.5rem);
+  --t-h1: 1.5rem;
+  --t-h2: 1.25rem;
+  --t-body: 1rem;
+  --t-small: 0.9375rem;
+  --t-meta: 0.8125rem;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--ground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+/* Visible, consistent focus for keyboard users. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Respect reduced motion: no entrance/loop animation, content stays visible. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * UI/UX quality rules (applied across the HR portal)
+ * ------------------------------------------------------------------ */
+
+/* Clickable things look clickable; disabled things look disabled. */
+button:not(:disabled),
+[role='button'],
+select:not(:disabled),
+summary,
+label[for],
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled) {
+  cursor: pointer;
+}
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* Form fields have a visible boundary (3:1) so they can be found at a glance. */
+.form-input,
+.sh-form-input,
+.sh-form-select,
+.sm-select,
+.hr-company-select,
+.as-input {
+  border-color: var(--rule-strong);
+}
+
+/* Touch screens and small screens: every control is at least 44×44px. */
+@media (pointer: coarse), (max-width: 760px) {
+  .btn,
+  .sm-actions-btn,
+  .sm-tab,
+  .hr-subtab,
+  .emp-page-btn,
+  .st-nav-item,
+  .sh-day,
+  .sm-select,
+  .sh-form-input,
+  .sh-form-select,
+  .form-input,
+  .hr-nav-item {
+    min-height: 44px;
+  }
+  .sm-modal-close,
+  .hr-icon-btn,
+  .emp-page-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Skeleton loaders — placeholders shaped like the content that is coming.
+ * The shimmer stops under reduced motion (the shapes stay).
+ * ------------------------------------------------------------------ */
+.skel {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink-2) 10%, transparent) 0%,
+    color-mix(in srgb, var(--ink-2) 18%, transparent) 50%,
+    color-mix(in srgb, var(--ink-2) 10%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: skel-shimmer 1.3s ease-in-out infinite;
+}
+.skel-line { height: 12px; }
+.skel-line.is-lg { height: 22px; }
+.skel-line.is-xl { height: 30px; }
+.skel-circle { border-radius: 50%; }
+.skel-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.skel-row { display: flex; align-items: center; gap: 12px; }
+.skel-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.skel-stack { display: flex; flex-direction: column; gap: 16px; }
+.skel-page { min-height: 100vh; min-height: 100dvh; display: flex; background: var(--ground); }
+.skel-side { width: 248px; flex-shrink: 0; padding: 22px 16px; display: flex; flex-direction: column; gap: 14px; }
+.skel-main { flex: 1; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; }
+.skel-center { flex: 1; display: grid; place-items: center; padding: 24px; }
+@keyframes skel-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
+}
+@media (max-width: 720px) {
+  .skel-page { flex-direction: column; }
+  .skel-side { width: auto; flex-direction: row; padding: 12px 16px; }
+  .skel-main { padding: 20px 16px; }
+}
+
+/* ------------------------------------------------------------------
+ * Scroll animations — cards and panels below the fold rise gently into view
+ * (350 ms, ease-out). Content already on screen is never hidden, and
+ * everything is static under reduced motion.
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition-delay: calc(var(--reveal-i, 0) * 60ms);
+  }
+}

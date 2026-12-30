@@ -1,0 +1,272 @@
+/* HR Assistant — counter slip × dispatch desk × Workforce navy.
+   Direction: design/hr-assistant/DIRECTION.md. Orange means one thing only:
+   a change that is waiting for you. */
+
+.as-launcher,
+.as-panel {
+  --as-ground: #fbfcfd;
+  --as-ink: #14202e;
+  --as-ink-2: #4c5a6b;
+  --as-rule: #d4dce6;
+  --as-brand: #0b3d91;
+  --as-pending: #c2410c;
+  --as-pending-soft: #fff4ec;
+  --as-danger: #b33434;
+  --as-done: #1b7a43;
+  --as-focus: #1864cc;
+  --as-cond: 'Barlow Condensed', 'Arial Narrow', 'Public Sans', sans-serif;
+  --as-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* Launcher: a navy tab, not a blue blob. */
+.as-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--as-brand);
+  color: #fff;
+  font: 700 15px/1 var(--font-family, 'Public Sans', sans-serif);
+  box-shadow: 0 14px 30px -14px rgba(11, 61, 145, 0.7);
+  cursor: pointer;
+  transition: transform 0.12s ease-out, box-shadow 0.16s ease-out;
+}
+.as-launcher:hover { box-shadow: 0 18px 34px -14px rgba(11, 61, 145, 0.85); }
+.as-launcher:active { transform: scale(0.97); }
+.as-launcher:focus-visible { outline: 3px solid #ffb27a; outline-offset: 3px; }
+
+/* Panel */
+.as-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  width: min(420px, calc(100vw - 32px));
+  height: min(640px, calc(100vh - 48px));
+  display: flex;
+  flex-direction: column;
+  background: var(--as-ground);
+  color: var(--as-ink);
+  border: 1px solid var(--as-rule);
+  border-radius: 14px;
+  box-shadow: 0 30px 70px -30px rgba(14, 31, 61, 0.55);
+  overflow: hidden;
+  animation: as-in 0.2s cubic-bezier(.2, .8, .2, 1);
+  font-family: var(--font-family, 'Public Sans', sans-serif);
+}
+@keyframes as-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.as-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 14px 18px;
+  background: var(--as-brand);
+  color: #fff;
+}
+.as-head-text { min-width: 0; }
+.as-head-text h2 { margin: 0; font: 700 22px/1 var(--as-cond); letter-spacing: 0.04em; text-transform: uppercase; }
+.as-head-text p { margin: 3px 0 0; font-size: 12.5px; color: #c9d8f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.as-rule {
+  margin-left: auto;
+  flex: none;
+  font: 600 12px/1.15 var(--as-cond);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 4px;
+  padding: 4px 7px;
+  max-width: 128px;
+  text-align: center;
+}
+.as-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.as-close:hover { background: rgba(255, 255, 255, 0.14); }
+.as-close:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* Conversation */
+.as-log {
+  flex: 1;
+  margin: 0;
+  padding: 16px 18px;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.as-msg { display: flex; flex-direction: column; gap: 8px; }
+.as-msg-user { align-items: flex-end; }
+.as-said {
+  margin: 0;
+  max-width: 86%;
+  padding: 9px 13px;
+  border-radius: 12px 12px 3px 12px;
+  background: var(--as-ink);
+  color: #fff;
+  font-weight: 600;
+}
+.as-answer p { margin: 0; }
+.as-reading { margin: 0; color: var(--as-ink-2); font-size: 13.5px; }
+
+/* Answer lists: ruled rows, figures right-aligned in mono (from the dispatch desk) */
+.as-rows { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--as-rule); }
+.as-rows li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--as-rule); font-size: 13.5px; }
+.as-rows li > span:first-child { font-weight: 600; min-width: 0; }
+.as-rows-2 { color: var(--as-ink-2); text-align: right; font-family: var(--as-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+.as-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.as-link { border: 0; background: none; padding: 6px 0; min-height: 32px; color: var(--as-brand); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.as-link:hover { text-decoration: underline; }
+
+.as-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.as-chip {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--as-rule);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--as-ink);
+  font: 600 13px var(--font-family, 'Public Sans', sans-serif);
+  cursor: pointer;
+}
+.as-chip:hover:not(:disabled) { border-color: var(--as-brand); color: var(--as-brand); }
+.as-chip:disabled { opacity: 0.55; cursor: default; }
+
+/* The change slip (from the counter slip) */
+.as-slip {
+  position: relative;
+  margin-top: 10px;
+  padding: 14px 16px 14px;
+  background: var(--as-pending-soft);
+  border: 1.5px solid var(--as-ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--as-ink);
+}
+.as-slip::after { /* the perforation under the slip's title */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  border-top: 2px dashed rgba(20, 32, 46, 0.3);
+}
+.as-slip.is-done, .as-slip.is-cancelled, .as-slip.is-failed { background: #fff; box-shadow: 2px 2px 0 var(--as-rule); border-color: var(--as-rule); }
+.as-slip-kind { font: 700 19px/1 var(--as-cond); letter-spacing: 0.04em; text-transform: uppercase; }
+.as-slip.is-danger .as-slip-kind { color: var(--as-danger); }
+.as-slip-target { margin-top: 20px; font-weight: 700; }
+.as-slip-change { margin-top: 10px; }
+.as-slip-label { display: block; font: 600 12px var(--as-cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--as-ink-2); }
+.as-slip-cols { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1.4fr); align-items: end; margin-top: 2px; }
+.as-slip-cols small { display: block; font: 600 11px var(--as-cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--as-ink-2); }
+.as-slip-cols b { display: block; font: 700 30px/1.05 var(--as-cond); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.as-slip-from b { color: var(--as-ink-2); text-decoration: line-through; text-decoration-thickness: 2px; }
+.as-slip-to b { color: var(--as-pending); }
+.as-slip.is-danger .as-slip-to b { color: var(--as-danger); font-size: 22px; line-height: 1.15; }
+.as-slip-arrow { font: 700 20px var(--as-cond); color: var(--as-ink-2); padding-bottom: 4px; }
+.as-slip-note { margin: 10px 0 0; font-size: 13.5px; color: var(--as-ink-2); }
+.as-slip-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.as-slip-fine { margin: 10px 0 0; font-size: 12.5px; color: var(--as-ink-2); }
+.as-slip-status { margin: 12px 0 0; font-weight: 700; color: var(--as-ink-2); }
+.as-slip-status.is-done { color: var(--as-done); }
+.as-slip-status.is-failed { color: var(--as-danger); }
+
+.as-go, .as-ghost, .as-send {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 4px;
+  font: 700 16px/1 var(--as-cond);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.as-go { position: relative; overflow: hidden; border: 1.5px solid var(--as-pending); background: var(--as-pending); color: #fff; }
+.as-go:hover { filter: brightness(0.94); }
+.as-go.is-hold { border-color: var(--as-danger); background: var(--as-danger); touch-action: none; user-select: none; -webkit-user-select: none; }
+.as-go-fill { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.32); transform-origin: left; transform: scaleX(var(--hold, 0)); }
+.as-go-label { position: relative; }
+.as-ghost { border: 1.5px solid var(--as-ink); background: #fff; color: var(--as-ink); }
+.as-ghost:hover { background: #f1f4f8; }
+
+/* The stamp (signature): drops onto the slip when the change is made */
+.as-stamp {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 9px;
+  border: 3px solid var(--as-done);
+  border-radius: 4px;
+  color: var(--as-done);
+  font: 700 18px/1 var(--as-cond);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+  opacity: 0.92;
+  animation: as-stamp 0.32s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes as-stamp { from { opacity: 0; transform: rotate(-4deg) scale(2.2); } to { opacity: 0.92; transform: rotate(-4deg) scale(1); } }
+
+/* Labels for screen readers only (kept here so the panel works on any page) */
+.as-panel .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Composer */
+.as-form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1.5px solid var(--as-ink); background: #fff; }
+.as-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1.5px solid var(--as-rule);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--as-ink);
+  font: 16px var(--font-family, 'Public Sans', sans-serif);
+}
+.as-input:focus { outline: none; border-color: var(--as-brand); box-shadow: 0 0 0 3px rgba(24, 100, 204, 0.22); }
+.as-send { border: 1.5px solid var(--as-brand); background: var(--as-brand); color: #fff; }
+.as-send:disabled { opacity: 0.45; cursor: default; }
+.as-foot { margin: 0; padding: 0 14px 10px; background: #fff; font-size: 12px; color: var(--as-ink-2); }
+
+.as-panel button:focus-visible { outline: 3px solid var(--as-focus); outline-offset: 2px; }
+.as-head button:focus-visible { outline-color: #fff; }
+
+@media (max-width: 720px) {
+  .as-launcher { right: 16px; bottom: 16px; padding: 0 14px; }
+  .as-launcher-text { display: none; }
+  .as-panel { inset: 0; width: 100%; height: 100%; border-radius: 0; border: 0; }
+  .as-rule { max-width: 96px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-panel, .as-stamp { animation: none; }
+  .as-go-fill { display: none; }
+}
+
+@media (forced-colors: active) {
+  .as-slip { border: 2px solid CanvasText; box-shadow: none; }
+  .as-go, .as-send { border: 2px solid ButtonText; }
+}
+
+@media print {
+  .as-launcher, .as-panel { display: none; }
+}
